@@ -1,4 +1,3 @@
-<pre style='color:#a9b1d6;background-color:#1a1b26;'>
 # FSR4 /w FRAMEGEN without CLIENT MENU or Dx/PROTON/STEAM
 
 The 6600XT on Linux has zero official frame generation. No driver path. No AMD library that works. ⁠ Your vk-fsr4 is the only universal (any Vulkan app, no per-app integration) FFG solution for RDNA2 on Linux. NX2Saria's is app-specific. The fefw-recomp workaround stutters. ⁠
@@ -6,15 +5,15 @@ The 6600XT on Linux has zero official frame generation. No driver path. No AMD l
 **If you're on RDNA2, frame generation does not exist in any game menu.
 This is the only path to AMD FrameGen in that case on Linux without a game update.**
 
-it has come to my attention that the PS5Pro is a hybrid... if you are doing jailbreak stuff and or driver stuff for a PS5pro... this is &quot;likely&quot; to be very very beneficial in some way or another.
+it has come to my attention that the PS5Pro is a hybrid... if you are doing jailbreak stuff and or driver stuff for a PS5pro... this is "likely" to be very very beneficial in some way or another.
 
-THIS WILL SHIM NON WINDOWS RDNA2 TO FSR4 AND POSSIBLY FSR 2.1/3/4 FrameGen or at least AFMF.  It will shim RDNA2 to 3 bidirectional with a slightoffset so all &quot;newer titles&quot; are one way but do benefit from FSR4 FRAME gen with RDNA2 as an ENGINE card.  RDNA2 can render while NEWER card COMPOSITE overlay features  Theoretically this will work on true FSR4 hardware.. but i havnt tested RDNA4.
+THIS WILL SHIM NON WINDOWS RDNA2 TO FSR4 AND POSSIBLY FSR 2.1/3/4 FrameGen or at least AFMF.  It will shim RDNA2 to 3 bidirectional with a slightoffset so all "newer titles" are one way but do benefit from FSR4 FRAME gen with RDNA2 as an ENGINE card.  RDNA2 can render while NEWER card COMPOSITE overlay features  Theoretically this will work on true FSR4 hardware.. but i havnt tested RDNA4.
 
-FSR 4 Spatial&amp;Temporal layer that is compiled with users hardware config.  Turn on and off with 2 created ENV VAR (layers non invasive). ML 4.0+ likely wont need this, yet. RDNA2-4 can use this or VERY SPECIFICALLY if you have dual vulkan device group that you have &quot;honed properly.&quot;  Your Rig/BUILD will find your GPU capabilites and create those two environment variables for them.  (if you have new GPU your probably not reading this anyway)
+FSR 4 Spatial&Temporal layer that is compiled with users hardware config.  Turn on and off with 2 created ENV VAR (layers non invasive). ML 4.0+ likely wont need this, yet. RDNA2-4 can use this or VERY SPECIFICALLY if you have dual vulkan device group that you have "honed properly."  Your Rig/BUILD will find your GPU capabilites and create those two environment variables for them.  (if you have new GPU your probably not reading this anyway)
 
-```#1 a SPATIAL FSR4 that will work on PRE RX 6600 ( or at least &quot;some&quot; older cards not sure beyond RDNA2)```
+```#1 a SPATIAL FSR4 that will work on PRE RX 6600 ( or at least "some" older cards not sure beyond RDNA2)```
 
-```#2 a TEMPORAL FSR4 that IS based on GENERIC TSR with FRAME GEN &quot;ie&quot; AFMF 1/2+ and REDSTONE but with caveats.```
+```#2 a TEMPORAL FSR4 that IS based on GENERIC TSR with FRAME GEN "ie" AFMF 1/2+ and REDSTONE but with caveats.```
 
 (i built the REPO to hopefully work for FSR4 REDSTONE cards at least but if you have it native you arent looking for this anyway)
 
@@ -114,7 +113,7 @@ cp VkLayer_fsr4.json ~/.local/share/vulkan/implicit_layer.d/
 
 Edit ~/.local/share/vulkan/implicit_layer.d/VkLayer_fsr4.json:
 
-&quot;library_path&quot;: &quot;/home/&lt;user&gt;/.local/share/f4-layer/amd_fidelityfx_upscaler_vk.so&quot;
+"library_path": "/home/<user>/.local/share/f4-layer/amd_fidelityfx_upscaler_vk.so"
 
 System-wide
 ```
@@ -123,7 +122,7 @@ sudo cp VkLayer_fsr4.json /usr/local/share/vulkan/implicit_layer.d/
 ```
 Edit /usr/local/share/vulkan/implicit_layer.d/VkLayer_fsr4.json:
 
-&quot;library_path&quot;: &quot;/usr/local/lib/amd_fidelityfx_upscaler_vk.so&quot;
+"library_path": "/usr/local/lib/amd_fidelityfx_upscaler_vk.so"
 
 Use
 ```F4_LAYER=1 ./your-game```
@@ -163,7 +162,7 @@ Not a single-game mod
 Not the FSR4 engine itself (that's the FFX SDK, vendored as a submodule)
 *** Could be Frame Generation in rdna2+***
 ** or rdna 2+(3/4) multi setups.***
-RENDER on 6600xt WILL WMMA on a 7600xt;however, YOU MUST setup as &quot;Dx&quot; might &quot;linearly&quot; or have x2 of 30 server TICK rate (60fps at BASE CARD) to achieve parity.  This means that DLSS in the SAME LOAD to OUTPUT is /2.  SERVER tick RATE will NEVER EVER EVER EVER depend on DLSS without a PROPRIETARY GATE.
+RENDER on 6600xt WILL WMMA on a 7600xt;however, YOU MUST setup as "Dx" might "linearly" or have x2 of 30 server TICK rate (60fps at BASE CARD) to achieve parity.  This means that DLSS in the SAME LOAD to OUTPUT is /2.  SERVER tick RATE will NEVER EVER EVER EVER depend on DLSS without a PROPRIETARY GATE.
 THIS MEANS AMD on AMD even at rx 6600 is MULTITHREADED till otherwise discerned because
 i8-2 is now IMPLICIT to SMP.
 
@@ -174,7 +173,7 @@ upscaling (both modes above) is unaffected.
 Status
 
 ```Tested:```
-RDNA 2 (6600 XT), RDNA 3 (7800 XT) on Linux native Vulkan, VM windows 11 PRO, and Windows 11 pro w adrenaline AMD overlay roughly 25.xxx.   WORKS but &quot;IN WINE, PROTON, VM (windows), etc YOU MUST BE SERIALIZED IN RDNA ORDER OR YOU WILL BORK Dx 9-12 API before GAME LAUNCH.  i.e. &quot;SERIALIZED CROSSFIRE REQUIRES Dx &quot;linear pipe&quot; for EAC&quot; for example. (not even considering the windows driver siging type stuff)
+RDNA 2 (6600 XT), RDNA 3 (7800 XT) on Linux native Vulkan, VM windows 11 PRO, and Windows 11 pro w adrenaline AMD overlay roughly 25.xxx.   WORKS but "IN WINE, PROTON, VM (windows), etc YOU MUST BE SERIALIZED IN RDNA ORDER OR YOU WILL BORK Dx 9-12 API before GAME LAUNCH.  i.e. "SERIALIZED CROSSFIRE REQUIRES Dx "linear pipe" for EAC" for example. (not even considering the windows driver siging type stuff)
 
 ```Untested:```
 NVIDIA, Intel, other AMD architectures
@@ -209,5 +208,4 @@ VkDevice A (GPU 0)      VkDevice B (GPU 1)
 
 Vulkan's VK_KHR_device_group (core since 1.1) explicitly supports this. ⁠ Each physical device has its own command queues, its own memory, its own present. The CPU side is just two vkQueueSubmit calls from two threads. The GPU work is fully parallel — no NVLink, no peer-to-peer copy, no synchronization between the two render passes. They're rendering different frames, not different parts of the same frame. ⁠
 
-EVEN if all you can get or find is &quot;AFMF&quot; and some kind of weird thing (like Playstation hardware or something or strange MSI upgrade gpus or something)  thats still x3 AFMF with linux layers and FSR4 clarity.... so HOPEFULLY you can get real FSR4 frame gen from your TITLE... but EVEN TSR Mvectors WILL be USED to &quot;create&quot; FSR4 in Dx11 clients like warthunder for example.
-</pre>
+EVEN if all you can get or find is "AFMF" and some kind of weird thing (like Playstation hardware or something or strange MSI upgrade gpus or something)  thats still x3 AFMF with linux layers and FSR4 clarity.... so HOPEFULLY you can get real FSR4 frame gen from your TITLE... but EVEN TSR Mvectors WILL be USED to "create" FSR4 in Dx11 clients like warthunder for example.
